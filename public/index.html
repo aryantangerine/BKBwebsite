@@ -591,6 +591,119 @@
             margin-right: 4px;
         }
 
+        /* ---- CONTACT FORM ---- */
+        .contact-form {
+            max-width: 480px;
+            margin: 0 auto;
+            text-align: left;
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+        }
+
+        .form-group {
+            margin-bottom: 16px;
+        }
+
+        .form-group label {
+            display: block;
+            font-size: 13px;
+            font-weight: 500;
+            color: var(--text-secondary);
+            margin-bottom: 6px;
+        }
+
+        .form-group input,
+        .form-group textarea {
+            width: 100%;
+            padding: 12px 16px;
+            background: rgba(255, 255, 255, 0.04);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-sm);
+            color: var(--text-primary);
+            font-family: inherit;
+            font-size: 14px;
+            transition: border-color 0.2s ease;
+            outline: none;
+        }
+
+        .form-group input::placeholder,
+        .form-group textarea::placeholder {
+            color: var(--text-muted);
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus {
+            border-color: rgba(74, 222, 128, 0.4);
+        }
+
+        .form-group textarea {
+            resize: vertical;
+            min-height: 80px;
+        }
+
+        .form-submit {
+            width: 100%;
+            padding: 14px 32px;
+            background: var(--green-accent);
+            color: #0a0a0a;
+            font-size: 15px;
+            font-weight: 600;
+            font-family: inherit;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+
+        .form-submit:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 0 40px var(--green-glow), 0 8px 30px rgba(0,0,0,0.3);
+        }
+
+        .form-submit:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+            transform: none;
+            box-shadow: none;
+        }
+
+        .form-feedback {
+            margin-top: 16px;
+            padding: 12px 16px;
+            border-radius: var(--radius-sm);
+            font-size: 14px;
+            text-align: center;
+            display: none;
+        }
+
+        .form-feedback.success {
+            display: block;
+            background: rgba(74, 222, 128, 0.1);
+            border: 1px solid rgba(74, 222, 128, 0.25);
+            color: var(--green-accent);
+        }
+
+        .form-feedback.error {
+            display: block;
+            background: rgba(239, 68, 68, 0.1);
+            border: 1px solid rgba(239, 68, 68, 0.25);
+            color: #ef4444;
+        }
+
+        @media (max-width: 768px) {
+            .form-row {
+                grid-template-columns: 1fr;
+            }
+        }
+
         /* ---- FOOTER ---- */
         footer {
             border-top: 1px solid var(--border);
@@ -833,12 +946,33 @@
     <div class="section-inner">
         <div class="section-label fade-in">Get Started</div>
         <h2 class="section-title fade-in">Book your free discovery call</h2>
-        <p class="section-desc fade-in">30 minutes. No obligation. We'll identify exactly where AI can make the biggest impact on your business.</p>
-        <a href="mailto:aryan@example.com?subject=Discovery%20Call%20Request" class="btn-primary fade-in" id="book-btn">
-            Schedule a Free Call
-            <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
-        </a>
-        <p class="cta-guarantee fade-in">
+        <p class="section-desc fade-in" style="margin-left:auto;margin-right:auto;">30 minutes. No obligation. We'll identify exactly where AI can make the biggest impact on your business.</p>
+        <form class="contact-form fade-in" id="contact-form">
+            <div class="form-row">
+                <div class="form-group">
+                    <label for="name">Name *</label>
+                    <input type="text" id="name" name="name" placeholder="Your name" required>
+                </div>
+                <div class="form-group">
+                    <label for="email">Email *</label>
+                    <input type="email" id="email" name="email" placeholder="you@company.com" required>
+                </div>
+            </div>
+            <div class="form-group">
+                <label for="phone">Phone (optional)</label>
+                <input type="tel" id="phone" name="phone" placeholder="Your phone number">
+            </div>
+            <div class="form-group">
+                <label for="message">Tell us about your business (optional)</label>
+                <textarea id="message" name="message" placeholder="What does your business do? What challenges are you facing?"></textarea>
+            </div>
+            <button type="submit" class="form-submit" id="submit-btn">
+                Schedule a Free Call
+                <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+            </button>
+            <div class="form-feedback" id="form-feedback"></div>
+        </form>
+        <p class="cta-guarantee fade-in" style="margin-top:24px;">
             <svg width="14" height="14" fill="none" stroke="var(--green-accent)" stroke-width="2" viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
             Implementation day comes with a money-back guarantee
         </p>
@@ -873,6 +1007,53 @@
     }, { threshold: 0.1 });
 
     document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+
+    // Contact form submission
+    const form = document.getElementById('contact-form');
+    const submitBtn = document.getElementById('submit-btn');
+    const feedback = document.getElementById('form-feedback');
+
+    form.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        feedback.className = 'form-feedback';
+        feedback.style.display = 'none';
+        submitBtn.disabled = true;
+        submitBtn.textContent = 'Sending...';
+
+        const data = {
+            name: form.name.value,
+            email: form.email.value,
+            phone: form.phone.value,
+            message: form.message.value,
+        };
+
+        try {
+            const res = await fetch('/api/contact', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify(data),
+            });
+            const result = await res.json();
+
+            if (res.ok) {
+                feedback.className = 'form-feedback success';
+                feedback.textContent = result.message;
+                feedback.style.display = 'block';
+                form.reset();
+            } else {
+                feedback.className = 'form-feedback error';
+                feedback.textContent = result.error || 'Something went wrong. Please try again.';
+                feedback.style.display = 'block';
+            }
+        } catch (err) {
+            feedback.className = 'form-feedback error';
+            feedback.textContent = 'Connection error. Please try again.';
+            feedback.style.display = 'block';
+        }
+
+        submitBtn.disabled = false;
+        submitBtn.innerHTML = 'Schedule a Free Call <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg>';
+    });
 </script>
 
 </body>
