@@ -1,0 +1,879 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contour | AI &amp; Automation for Small Businesses</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        *, *::before, *::after {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --bg-primary: #0a0a0a;
+            --bg-card: rgba(24, 24, 24, 0.6);
+            --bg-card-solid: #141414;
+            --green-accent: #4ade80;
+            --green-glow: rgba(74, 222, 128, 0.15);
+            --green-dark: #166534;
+            --green-mid: #22c55e;
+            --text-primary: #e5e5e5;
+            --text-secondary: rgba(255, 255, 255, 0.6);
+            --text-muted: rgba(255, 255, 255, 0.4);
+            --border: rgba(255, 255, 255, 0.08);
+            --radius-big: 14px;
+            --radius-sm: 8px;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            background: var(--bg-primary);
+            color: var(--text-primary);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* ---- NAV ---- */
+        nav {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 100;
+            padding: 20px 0;
+            transition: background 0.3s ease, backdrop-filter 0.3s ease;
+        }
+
+        nav.scrolled {
+            background: rgba(10, 10, 10, 0.8);
+            backdrop-filter: blur(20px) saturate(120%);
+            border-bottom: 1px solid var(--border);
+        }
+
+        .nav-inner {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 40px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 18px;
+            font-weight: 600;
+            letter-spacing: -0.3px;
+            color: var(--text-primary);
+            text-decoration: none;
+        }
+
+        .logo span {
+            color: var(--green-accent);
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 32px;
+            align-items: center;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: var(--text-secondary);
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: 400;
+            transition: color 0.2s ease;
+        }
+
+        .nav-links a:hover {
+            color: var(--text-primary);
+        }
+
+        .nav-cta {
+            padding: 8px 20px;
+            background: transparent;
+            border: 1px solid var(--green-accent);
+            color: var(--green-accent) !important;
+            border-radius: 50px;
+            font-size: 14px !important;
+            font-weight: 500 !important;
+            transition: all 0.2s ease !important;
+            cursor: pointer;
+        }
+
+        .nav-cta:hover {
+            background: var(--green-accent) !important;
+            color: var(--bg-primary) !important;
+            box-shadow: 0 0 30px var(--green-glow);
+        }
+
+        /* ---- HERO ---- */
+        .hero {
+            position: relative;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 120px 40px 80px;
+            overflow: hidden;
+        }
+
+        /* Animated background ellipses */
+        .hero-bg {
+            position: absolute;
+            inset: 0;
+            pointer-events: none;
+            overflow: hidden;
+        }
+
+        .ellipse {
+            position: absolute;
+            border-radius: 50%;
+            border: 1px dashed;
+            opacity: 0.12;
+            animation: pulseEllipse 6s ease-in-out infinite;
+        }
+
+        .ellipse-1 {
+            width: 600px;
+            height: 600px;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            border-color: var(--green-accent);
+            animation-delay: 0s;
+        }
+
+        .ellipse-2 {
+            width: 900px;
+            height: 900px;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            border-color: var(--green-mid);
+            animation-delay: 2s;
+        }
+
+        .ellipse-3 {
+            width: 1200px;
+            height: 1200px;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            border-color: var(--green-accent);
+            animation-delay: 4s;
+        }
+
+        @keyframes pulseEllipse {
+            0%, 100% { opacity: 0.06; transform: translate(-50%, -50%) scale(1); }
+            50% { opacity: 0.15; transform: translate(-50%, -50%) scale(1.03); }
+        }
+
+        /* Green ambient glow */
+        .hero-glow {
+            position: absolute;
+            width: 500px;
+            height: 500px;
+            top: 40%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            background: radial-gradient(circle, var(--green-glow) 0%, transparent 70%);
+            filter: blur(80px);
+            pointer-events: none;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            max-width: 800px;
+        }
+
+        .hero-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 6px 16px;
+            background: rgba(74, 222, 128, 0.08);
+            border: 1px solid rgba(74, 222, 128, 0.2);
+            border-radius: 50px;
+            font-size: 13px;
+            font-weight: 500;
+            color: var(--green-accent);
+            margin-bottom: 32px;
+        }
+
+        .hero-badge::before {
+            content: '';
+            width: 6px;
+            height: 6px;
+            background: var(--green-accent);
+            border-radius: 50%;
+            animation: blink 2s ease-in-out infinite;
+        }
+
+        @keyframes blink {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.3; }
+        }
+
+        .hero h1 {
+            font-size: clamp(36px, 5.5vw, 64px);
+            font-weight: 600;
+            line-height: 1.15;
+            letter-spacing: -1.5px;
+            margin-bottom: 24px;
+        }
+
+        .hero h1 .highlight {
+            background: linear-gradient(135deg, var(--green-accent), #86efac);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .hero p {
+            font-size: 18px;
+            line-height: 1.7;
+            color: var(--text-secondary);
+            max-width: 600px;
+            margin: 0 auto 40px;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 16px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .btn-primary {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 14px 32px;
+            background: var(--green-accent);
+            color: #0a0a0a;
+            font-size: 15px;
+            font-weight: 600;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            text-decoration: none;
+            transition: all 0.2s ease;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 0 40px var(--green-glow), 0 8px 30px rgba(0,0,0,0.3);
+        }
+
+        .btn-secondary {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 14px 32px;
+            background: transparent;
+            color: var(--text-primary);
+            font-size: 15px;
+            font-weight: 500;
+            border: 1px solid var(--border);
+            border-radius: 50px;
+            cursor: pointer;
+            text-decoration: none;
+            transition: all 0.2s ease;
+        }
+
+        .btn-secondary:hover {
+            border-color: rgba(255,255,255,0.2);
+            transform: translateY(-2px);
+        }
+
+        /* ---- SECTION COMMON ---- */
+        section {
+            padding: 100px 40px;
+        }
+
+        .section-inner {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .section-label {
+            font-size: 13px;
+            font-weight: 600;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            color: var(--green-accent);
+            margin-bottom: 16px;
+        }
+
+        .section-title {
+            font-size: clamp(28px, 3.5vw, 42px);
+            font-weight: 600;
+            line-height: 1.2;
+            letter-spacing: -0.8px;
+            margin-bottom: 20px;
+        }
+
+        .section-desc {
+            font-size: 16px;
+            line-height: 1.7;
+            color: var(--text-secondary);
+            max-width: 600px;
+            margin-bottom: 48px;
+        }
+
+        /* ---- MISSION ---- */
+        .mission {
+            position: relative;
+            border-top: 1px solid var(--border);
+        }
+
+        .mission-card {
+            background: var(--bg-card);
+            backdrop-filter: blur(50px) saturate(120%);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-big);
+            padding: 60px;
+            text-align: center;
+            max-width: 900px;
+            margin: 0 auto;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .mission-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 200px;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, var(--green-accent), transparent);
+        }
+
+        .mission-card .section-label {
+            margin-bottom: 24px;
+        }
+
+        .mission-text {
+            font-size: 20px;
+            line-height: 1.8;
+            color: var(--text-primary);
+            font-weight: 300;
+            max-width: 700px;
+            margin: 0 auto;
+        }
+
+        .mission-text strong {
+            color: var(--green-accent);
+            font-weight: 500;
+        }
+
+        /* ---- SERVICES ---- */
+        .services {
+            border-top: 1px solid var(--border);
+        }
+
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 20px;
+        }
+
+        .service-card {
+            background: var(--bg-card);
+            backdrop-filter: blur(50px) saturate(120%);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-big);
+            padding: 36px;
+            transition: all 0.2s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .service-card:hover {
+            border-color: rgba(74, 222, 128, 0.2);
+            transform: translateY(-3px);
+        }
+
+        .service-card.featured {
+            border-color: rgba(74, 222, 128, 0.3);
+            background: linear-gradient(135deg, rgba(74, 222, 128, 0.05), var(--bg-card));
+        }
+
+        .service-card.featured::before {
+            content: 'Most Popular';
+            position: absolute;
+            top: 16px;
+            right: 16px;
+            padding: 4px 12px;
+            background: rgba(74, 222, 128, 0.12);
+            border: 1px solid rgba(74, 222, 128, 0.25);
+            border-radius: 50px;
+            font-size: 11px;
+            font-weight: 600;
+            color: var(--green-accent);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .service-icon {
+            width: 44px;
+            height: 44px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: rgba(74, 222, 128, 0.08);
+            border: 1px solid rgba(74, 222, 128, 0.15);
+            border-radius: 10px;
+            margin-bottom: 20px;
+            font-size: 20px;
+        }
+
+        .service-card h3 {
+            font-size: 18px;
+            font-weight: 600;
+            margin-bottom: 8px;
+        }
+
+        .service-price {
+            font-size: 14px;
+            color: var(--green-accent);
+            font-weight: 600;
+            margin-bottom: 12px;
+        }
+
+        .service-card p {
+            font-size: 14px;
+            line-height: 1.7;
+            color: var(--text-secondary);
+        }
+
+        /* ---- HOW IT WORKS ---- */
+        .how-it-works {
+            border-top: 1px solid var(--border);
+        }
+
+        .steps {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 32px;
+            position: relative;
+        }
+
+        .step {
+            text-align: center;
+            position: relative;
+        }
+
+        .step-number {
+            width: 56px;
+            height: 56px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 20px;
+            background: rgba(74, 222, 128, 0.06);
+            border: 1px solid rgba(74, 222, 128, 0.15);
+            border-radius: 50%;
+            font-size: 20px;
+            font-weight: 700;
+            color: var(--green-accent);
+        }
+
+        .step h3 {
+            font-size: 18px;
+            font-weight: 600;
+            margin-bottom: 10px;
+        }
+
+        .step p {
+            font-size: 14px;
+            line-height: 1.7;
+            color: var(--text-secondary);
+            max-width: 280px;
+            margin: 0 auto;
+        }
+
+        .step-line {
+            display: none;
+        }
+
+        /* ---- INDUSTRIES ---- */
+        .industries {
+            border-top: 1px solid var(--border);
+        }
+
+        .industry-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+
+        .industry-tag {
+            padding: 10px 24px;
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 50px;
+            font-size: 14px;
+            color: var(--text-secondary);
+            transition: all 0.2s ease;
+        }
+
+        .industry-tag:hover {
+            border-color: rgba(74, 222, 128, 0.2);
+            color: var(--text-primary);
+        }
+
+        .industry-tag span {
+            margin-right: 8px;
+        }
+
+        /* ---- CTA / BOOKING ---- */
+        .cta {
+            border-top: 1px solid var(--border);
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .cta-glow {
+            position: absolute;
+            width: 600px;
+            height: 400px;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            background: radial-gradient(ellipse, var(--green-glow) 0%, transparent 70%);
+            filter: blur(80px);
+            pointer-events: none;
+        }
+
+        .cta .section-inner {
+            position: relative;
+            z-index: 2;
+        }
+
+        .cta .section-title {
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .cta .section-desc {
+            max-width: 500px;
+            margin-left: auto;
+            margin-right: auto;
+            margin-bottom: 36px;
+        }
+
+        .cta-guarantee {
+            margin-top: 20px;
+            font-size: 13px;
+            color: var(--text-muted);
+        }
+
+        .cta-guarantee svg {
+            vertical-align: middle;
+            margin-right: 4px;
+        }
+
+        /* ---- FOOTER ---- */
+        footer {
+            border-top: 1px solid var(--border);
+            padding: 40px;
+        }
+
+        .footer-inner {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .footer-text {
+            font-size: 13px;
+            color: var(--text-muted);
+        }
+
+        .footer-links {
+            display: flex;
+            gap: 24px;
+        }
+
+        .footer-links a {
+            font-size: 13px;
+            color: var(--text-muted);
+            text-decoration: none;
+            transition: color 0.2s ease;
+        }
+
+        .footer-links a:hover {
+            color: var(--text-primary);
+        }
+
+        /* ---- RESPONSIVE ---- */
+        @media (max-width: 768px) {
+            nav {
+                padding: 16px 0;
+            }
+
+            .nav-inner {
+                padding: 0 20px;
+            }
+
+            .nav-links {
+                display: none;
+            }
+
+            .hero {
+                padding: 120px 20px 60px;
+            }
+
+            section {
+                padding: 60px 20px;
+            }
+
+            .mission-card {
+                padding: 36px 24px;
+            }
+
+            .mission-text {
+                font-size: 17px;
+            }
+
+            .steps {
+                grid-template-columns: 1fr;
+                gap: 40px;
+            }
+
+            .services-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .footer-inner {
+                flex-direction: column;
+                gap: 16px;
+                text-align: center;
+            }
+
+            .hero-buttons {
+                flex-direction: column;
+                align-items: center;
+            }
+
+            .btn-primary, .btn-secondary {
+                width: 100%;
+                max-width: 300px;
+                justify-content: center;
+            }
+        }
+
+        /* ---- ANIMATIONS ---- */
+        .fade-in {
+            opacity: 0;
+            transform: translateY(20px);
+            transition: opacity 0.6s ease, transform 0.6s ease;
+        }
+
+        .fade-in.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    </style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav id="nav">
+    <div class="nav-inner">
+        <a href="#" class="logo">contour<span>.</span></a>
+        <ul class="nav-links">
+            <li><a href="#mission">Mission</a></li>
+            <li><a href="#services">Services</a></li>
+            <li><a href="#how-it-works">How It Works</a></li>
+            <li><a href="#book" class="nav-cta">Schedule a Free Call</a></li>
+        </ul>
+    </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+    <div class="hero-bg">
+        <div class="ellipse ellipse-1"></div>
+        <div class="ellipse ellipse-2"></div>
+        <div class="ellipse ellipse-3"></div>
+    </div>
+    <div class="hero-glow"></div>
+    <div class="hero-content">
+        <div class="hero-badge">Now accepting clients</div>
+        <h1>Implementing <span class="highlight">AI &amp; Automation</span> to your business</h1>
+        <p>We help business owners understand, adopt, and integrate AI tools into their existing workflows. Reducing operational costs, saving time, and improving competitiveness without requiring any technical knowledge on your part.</p>
+        <div class="hero-buttons">
+            <a href="#book" class="btn-primary">
+                Schedule a Free Call
+                <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+            </a>
+            <a href="#services" class="btn-secondary">See Services</a>
+        </div>
+    </div>
+</section>
+
+<!-- MISSION -->
+<section class="mission" id="mission">
+    <div class="section-inner fade-in">
+        <div class="mission-card">
+            <div class="section-label">Our Mission</div>
+            <p class="mission-text">
+                We target <strong>small and medium-sized enterprises</strong> to implement AI and automation that saves money, speeds up operations, and increases profitability. Not just in technical areas &mdash; we boost the <strong>work efficiency of every role</strong> in your organisation, giving you the edge to leap ahead of the competition.
+            </p>
+        </div>
+    </div>
+</section>
+
+<!-- SERVICES -->
+<section class="services" id="services">
+    <div class="section-inner">
+        <div class="section-label fade-in">Services</div>
+        <h2 class="section-title fade-in">Everything you need to get started with AI</h2>
+        <p class="section-desc fade-in">From a quick strategy call to a full hands-on implementation day, we meet you where you are.</p>
+        <div class="services-grid">
+            <div class="service-card fade-in">
+                <div class="service-icon">
+                    <svg width="22" height="22" fill="none" stroke="var(--green-accent)" stroke-width="1.5" viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.362 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.338 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+                </div>
+                <h3>Free Discovery Call</h3>
+                <div class="service-price">30 minutes</div>
+                <p>We learn about your business and identify two or three concrete AI opportunities you can act on immediately.</p>
+            </div>
+            <div class="service-card fade-in">
+                <div class="service-icon">
+                    <svg width="22" height="22" fill="none" stroke="var(--green-accent)" stroke-width="1.5" viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+                </div>
+                <h3>Paid Consultation</h3>
+                <div class="service-price">1&ndash;2 hours</div>
+                <p>Strategic guidance for businesses that want expert direction on their AI roadmap without a full implementation engagement.</p>
+            </div>
+            <div class="service-card featured fade-in">
+                <div class="service-icon">
+                    <svg width="22" height="22" fill="none" stroke="var(--green-accent)" stroke-width="1.5" viewBox="0 0 24 24"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></svg>
+                </div>
+                <h3>Implementation Day</h3>
+                <div class="service-price">Full day on-site</div>
+                <p>We come to your premises and set up AI tools, integrate them into your workflows, and train your team. You leave with a working system, not a plan.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- HOW IT WORKS -->
+<section class="how-it-works" id="how-it-works">
+    <div class="section-inner">
+        <div class="section-label fade-in">How It Works</div>
+        <h2 class="section-title fade-in">Three steps to smarter operations</h2>
+        <p class="section-desc fade-in">No technical knowledge required. We handle everything.</p>
+        <div class="steps">
+            <div class="step fade-in">
+                <div class="step-number">1</div>
+                <h3>Discovery Call</h3>
+                <p>We have a 30-minute conversation about your business. We identify where AI can save you the most time and money.</p>
+            </div>
+            <div class="step fade-in">
+                <div class="step-number">2</div>
+                <h3>Implementation</h3>
+                <p>We come in and set everything up. Automations, tools, integrations &mdash; all tailored to your existing workflows.</p>
+            </div>
+            <div class="step fade-in">
+                <div class="step-number">3</div>
+                <h3>Results</h3>
+                <p>You walk away with working systems and trained staff. Optional monthly retainer keeps everything running and improving.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- INDUSTRIES -->
+<section class="industries" id="industries">
+    <div class="section-inner">
+        <div class="section-label fade-in">Who We Work With</div>
+        <h2 class="section-title fade-in">Built for businesses like yours</h2>
+        <p class="section-desc fade-in">We specialise in working with small businesses and SMEs across the UK.</p>
+        <div class="industry-tags fade-in">
+            <div class="industry-tag"><span>&#9889;</span> Electricians</div>
+            <div class="industry-tag"><span>&#128295;</span> Plumbers &amp; Builders</div>
+            <div class="industry-tag"><span>&#9878;</span> Solicitors</div>
+            <div class="industry-tag"><span>&#128200;</span> Accountants</div>
+            <div class="industry-tag"><span>&#127968;</span> Estate Agents</div>
+            <div class="industry-tag"><span>&#9749;</span> Cafes &amp; Restaurants</div>
+            <div class="industry-tag"><span>&#128717;</span> Independent Retail</div>
+            <div class="industry-tag"><span>&#128170;</span> Personal Trainers</div>
+            <div class="industry-tag"><span>&#10024;</span> Cleaning Services</div>
+            <div class="industry-tag"><span>&#128188;</span> Independent Consultants</div>
+        </div>
+    </div>
+</section>
+
+<!-- CTA / BOOKING -->
+<section class="cta" id="book">
+    <div class="cta-glow"></div>
+    <div class="section-inner">
+        <div class="section-label fade-in">Get Started</div>
+        <h2 class="section-title fade-in">Book your free discovery call</h2>
+        <p class="section-desc fade-in">30 minutes. No obligation. We'll identify exactly where AI can make the biggest impact on your business.</p>
+        <a href="mailto:aryan@example.com?subject=Discovery%20Call%20Request" class="btn-primary fade-in" id="book-btn">
+            Schedule a Free Call
+            <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+        </a>
+        <p class="cta-guarantee fade-in">
+            <svg width="14" height="14" fill="none" stroke="var(--green-accent)" stroke-width="2" viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+            Implementation day comes with a money-back guarantee
+        </p>
+    </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+    <div class="footer-inner">
+        <span class="footer-text">&copy; 2026 Contour. All rights reserved.</span>
+        <div class="footer-links">
+            <a href="https://linkedin.com" target="_blank" rel="noopener">LinkedIn</a>
+            <a href="mailto:aryan@example.com">Contact</a>
+        </div>
+    </div>
+</footer>
+
+<script>
+    // Nav scroll effect
+    const nav = document.getElementById('nav');
+    window.addEventListener('scroll', () => {
+        nav.classList.toggle('scrolled', window.scrollY > 40);
+    });
+
+    // Fade-in on scroll
+    const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                entry.target.classList.add('visible');
+            }
+        });
+    }, { threshold: 0.1 });
+
+    document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+</script>
+
+</body>
+</html>
